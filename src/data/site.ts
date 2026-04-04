@@ -306,6 +306,10 @@ export const placementLogos = [
   { name: "Strategy&", file: "strategy-and.svg" },
   { name: "Subaru", file: "subaru.svg" },
   { name: "Tesla", file: "tesla.svg" },
+  { name: "Aramco", file: "aramco.svg" },
+  { name: "PwC", file: "pwc.svg" },
+  { name: "qualcomm", file: "qualcomm.svg" },
+  { name: "BCG", file: "bcg.svg" },
 ];
 
 export const founders: MemberGroup = {
