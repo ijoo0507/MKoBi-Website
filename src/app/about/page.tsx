@@ -3,7 +3,6 @@ import Hero from "@/components/sections/hero";
 import ValuesGrid from "@/components/sections/values-grid";
 import Button from "@/components/ui/button";
 import Container from "@/components/ui/container";
-import SectionHeading from "@/components/ui/section-heading";
 import { aboutGallery, aboutValues } from "@/data/site";
 
 export default function AboutPage() {

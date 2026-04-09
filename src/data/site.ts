@@ -1,11 +1,8 @@
 import type {
   FAQItem,
-  GalleryItem,
   MemberGroup,
   NavItem,
-  PlacementLogo,
   TimelineItem,
-  ValueItem,
 } from "@/types/site";
 
 export const navItems: NavItem[] = [

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { navItems, siteConfig } from "@/data/site";
 
 type ThemeMode = "light" | "dark" | "system";
@@ -10,29 +10,30 @@ type ThemeMode = "light" | "dark" | "system";
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [mounted, setMounted] = useState(false);
-  const [themeMode, setThemeMode] = useState<ThemeMode>("system");
-  const [isDark, setIsDark] = useState(false);
+  const [themeRevision, setThemeRevision] = useState(0);
+
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+
+  const readThemeMode = (): ThemeMode => {
+    if (!mounted) return "system";
+    const saved = localStorage.getItem("theme-mode");
+    return saved === "light" || saved === "dark" || saved === "system"
+      ? saved
+      : "system";
+  };
+
+  const themeMode = readThemeMode();
+  const isDark =
+    mounted &&
+    typeof document !== "undefined" &&
+    document.documentElement.classList.contains("dark");
 
   useEffect(() => {
-    setMounted(true);
-
     const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
-
-    const applyTheme = (mode: ThemeMode) => {
-      const dark = mode === "system" ? mediaQuery.matches : mode === "dark";
-      document.documentElement.classList.toggle("dark", dark);
-      setIsDark(dark);
-      setThemeMode(mode);
-    };
-
-    const saved = localStorage.getItem("theme-mode") as ThemeMode | null;
-    const initialMode: ThemeMode =
-      saved === "light" || saved === "dark" || saved === "system"
-        ? saved
-        : "system";
-
-    applyTheme(initialMode);
 
     const handleSystemChange = (e: MediaQueryListEvent) => {
       const currentMode =
@@ -40,8 +41,7 @@ export default function Navbar() {
 
       if (currentMode === "system") {
         document.documentElement.classList.toggle("dark", e.matches);
-        setIsDark(e.matches);
-        setThemeMode("system");
+        setThemeRevision((value) => value + 1);
       }
     };
 
@@ -53,8 +53,13 @@ export default function Navbar() {
   }, []);
 
   const cycleTheme = () => {
+    const currentMode = readThemeMode();
     const nextMode: ThemeMode =
-      themeMode === "system" ? "dark" : themeMode === "dark" ? "light" : "system";
+      currentMode === "system"
+        ? "dark"
+        : currentMode === "dark"
+          ? "light"
+          : "system";
 
     localStorage.setItem("theme-mode", nextMode);
 
@@ -62,8 +67,7 @@ export default function Navbar() {
     const dark = nextMode === "system" ? prefersDark : nextMode === "dark";
 
     document.documentElement.classList.toggle("dark", dark);
-    setThemeMode(nextMode);
-    setIsDark(dark);
+    setThemeRevision((value) => value + 1);
   };
 
   const icon =
@@ -99,7 +103,10 @@ export default function Navbar() {
     );
 
   return (
-    <header className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur">
+    <header
+      className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur"
+      data-theme-revision={themeRevision}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-10">
         <Link
           href="/"
@@ -131,39 +138,35 @@ export default function Navbar() {
             })}
           </nav>
 
-          {mounted ? (
-            <div className="group relative">
-              <button
-                type="button"
-                onClick={cycleTheme}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
-                aria-label="Toggle theme"
-              >
-                {icon}
-              </button>
-
-              <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--muted)] opacity-0 shadow-sm backdrop-blur-sm transition group-hover:opacity-100 group-focus-within:opacity-100">
-                {themeMode === "system"
-                  ? "Using system theme"
-                  : themeMode === "dark"
-                  ? "Using dark mode"
-                  : "Using light mode"}
-              </div>
-            </div>
-          ) : null}
-        </div>
-
-        <div className="flex items-center gap-2 md:hidden">
-          {mounted ? (
+          <div className="group relative">
             <button
               type="button"
               onClick={cycleTheme}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
               aria-label="Toggle theme"
             >
               {icon}
             </button>
-          ) : null}
+
+            <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--muted)] opacity-0 shadow-sm backdrop-blur-sm transition group-hover:opacity-100 group-focus-within:opacity-100">
+              {themeMode === "system"
+                ? "Using system theme"
+                : themeMode === "dark"
+                ? "Using dark mode"
+                : "Using light mode"}
+            </div>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 md:hidden">
+          <button
+            type="button"
+            onClick={cycleTheme}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
+            aria-label="Toggle theme"
+          >
+            {icon}
+          </button>
 
           <button
             type="button"
