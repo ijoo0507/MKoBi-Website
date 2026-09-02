@@ -81,30 +81,72 @@ export const executiveBoard: MemberGroup = {
   title: "Executive Board",
   members: [
     {
-      name: "Brian Kang",
-      role: "President",
-      majorYear: "Business 2028",
-      image: "/images/members/brian-kang.png",
-      linkedin: "https://www.linkedin.com/in/sangyeon-kang/",
+      name: "Jinwon Park",
+      role: "Co-President",
+      majorYear: "Business 2027",
+      image: "/images/members/jinwon-park.png",
+      linkedin: "https://www.linkedin.com/in/jinwon-park-436a02290/",
+    },
+    {
+      name: "Jiwoo Baik",
+      role: "Co-President",
+      majorYear: "Economics 2027",
+      image: "/images/members/jiwoo-baik.png",
+      linkedin: "https://www.linkedin.com/in/jiwoo-baik/",
     },
     {
       name: "Yuna Chung",
       role: "Co-VP",
       majorYear: "Business 2028",
       image: "/images/members/yuna-chung.png",
-      linkedin: "https://www.linkedin.com/in/yuna-c/",
+      linkedin: "https://www.linkedin.com/in/yuna-chung-267381278/",
     },
     {
-      name: "Michelle Baik",
+      name: "Jenny Kim",
       role: "Co-VP",
-      majorYear: "Business 2028",
-      image: "/images/members/michelle-baik.png",
-      linkedin: "https://www.linkedin.com/in/michelle-baik/",
+      majorYear: "Economics 2029",
+      image: "/images/members/jenny-kim.png",
+      linkedin: "https://www.linkedin.com/feed/",
     },
   ],
 };
 
 export const memberGroups: MemberGroup[] = [
+  {
+    title: "WN 2026",
+    members: [
+      {
+        name: "Sarah Ahn",
+        majorYear: "BME 2029",
+        image: "/images/members/sarah-ahn.png",
+        linkedin: "https://www.linkedin.com/in/sarah-ahn-/",
+      },
+      {
+        name: "Jenny Kim",
+        majorYear: "Economics 2029",
+        image: "/images/members/jenny-kim.png",
+        linkedin: "https://www.linkedin.com/feed/",
+      },
+      {
+        name: "Edric Kim",
+        majorYear: "Data Science 2029",
+        image: "/images/members/edric-kim.png",
+        linkedin: "https://www.linkedin.com/in/edric-kim-63273a3b1/",
+      },
+      {
+        name: "Mac Lee",
+        majorYear: "Data Science 2029",
+        image: "/images/members/mac-lee.png",
+        linkedin: "https://www.linkedin.com/feed/",
+      },
+      {
+        name: "Erica Ma",
+        majorYear: "CE 2029",
+        image: "/images/members/erica-ma.png",
+        linkedin: "https://www.linkedin.com/in/ericajuyeonma/",
+      },
+    ],
+  },
   {
     title: "FA 2025",
     members: [
@@ -271,10 +313,10 @@ export const memberGroups: MemberGroup[] = [
 ];
 
 export const applicationTimeline: TimelineItem[] = [
-  { title: "Mass Meeting", date: "Jan 18", details: "MH 1339 · 6–7 PM" },
-  { title: "Coffee Chats", date: "Jan 25", details: "More details TBD" },
-  { title: "Applications Due", date: "Jan 26", details: "11:59 PM EST" },
-  { title: "Interviews", date: "Jan 29", details: "Invite only" },
+  { title: "Mass Meeting", date: "Sept 9", details: "MH 2407 · 7–8 PM" },
+  { title: "Speed Dating", date: "Sept 15", details: "MH 2407 · 8–9:30 PM" },
+  { title: "Applications Due", date: "Sept 18", details: "11:59 PM EST" },
+  { title: "Interviews", date: "Sept 21-22", details: "Invite only" },
 ];
 
 export const faqs: FAQItem[] = [

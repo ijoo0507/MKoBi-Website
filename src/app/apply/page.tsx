@@ -17,8 +17,10 @@ export default function ApplyPage() {
 
       <Timeline
         title="Recruitment Timeline"
-        description="A general overview of the application process for the upcoming cycle."
+        description="A general overview of the application process for the Fall 2026 cycle."
         items={applicationTimeline}
+        ctaHref="https://docs.google.com/forms/d/e/1FAIpQLSdnKUjBCC3SumvWbGXrxaqjqqlIwJBReWpWZrkh7nRH2sLkkQ/viewform?usp=dialog"
+        ctaLabel="Interest Form"
       />
 
       <Container className="py-20">

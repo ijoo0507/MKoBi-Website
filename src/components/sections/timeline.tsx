@@ -1,3 +1,4 @@
+import Button from "@/components/ui/button";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import type { TimelineItem } from "@/types/site";
@@ -6,10 +7,14 @@ export default function Timeline({
   title,
   description,
   items,
+  ctaHref,
+  ctaLabel,
 }: {
   title: string;
   description?: string;
   items: TimelineItem[];
+  ctaHref?: string;
+  ctaLabel?: string;
 }) {
   return (
     <Container className="py-20">
@@ -35,6 +40,12 @@ export default function Timeline({
           </div>
         ))}
       </div>
+
+      {ctaHref && ctaLabel ? (
+        <div className="mt-10">
+          <Button href={ctaHref}>{ctaLabel}</Button>
+        </div>
+      ) : null}
     </Container>
   );
 }
