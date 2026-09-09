@@ -3,18 +3,28 @@ import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
 import type { TimelineItem } from "@/types/site";
 
+type CtaVariant = "primary" | "secondary";
+
 export default function Timeline({
   title,
   description,
   items,
   ctaHref,
   ctaLabel,
+  ctaVariant = "primary",
+  secondaryCtaHref,
+  secondaryCtaLabel,
+  secondaryCtaVariant = "secondary",
 }: {
   title: string;
   description?: string;
   items: TimelineItem[];
   ctaHref?: string;
   ctaLabel?: string;
+  ctaVariant?: CtaVariant;
+  secondaryCtaHref?: string;
+  secondaryCtaLabel?: string;
+  secondaryCtaVariant?: CtaVariant;
 }) {
   return (
     <Container className="py-20">
@@ -41,9 +51,18 @@ export default function Timeline({
         ))}
       </div>
 
-      {ctaHref && ctaLabel ? (
-        <div className="mt-10">
-          <Button href={ctaHref}>{ctaLabel}</Button>
+      {(ctaHref && ctaLabel) || (secondaryCtaHref && secondaryCtaLabel) ? (
+        <div className="mt-10 flex flex-wrap gap-4">
+          {ctaHref && ctaLabel ? (
+            <Button href={ctaHref} variant={ctaVariant}>
+              {ctaLabel}
+            </Button>
+          ) : null}
+          {secondaryCtaHref && secondaryCtaLabel ? (
+            <Button href={secondaryCtaHref} variant={secondaryCtaVariant}>
+              {secondaryCtaLabel}
+            </Button>
+          ) : null}
         </div>
       ) : null}
     </Container>

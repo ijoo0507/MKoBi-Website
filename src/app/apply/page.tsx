@@ -4,7 +4,12 @@ import FAQItem from "@/components/ui/faq-item";
 import Button from "@/components/ui/button";
 import Container from "@/components/ui/container";
 import SectionHeading from "@/components/ui/section-heading";
-import { applicationTimeline, faqs } from "@/data/site";
+import {
+  applicationFormUrl,
+  applicationTimeline,
+  faqs,
+  interestFormUrl,
+} from "@/data/site";
 
 export default function ApplyPage() {
   return (
@@ -19,8 +24,12 @@ export default function ApplyPage() {
         title="Recruitment Timeline"
         description="A general overview of the application process for the Fall 2026 cycle."
         items={applicationTimeline}
-        ctaHref="https://docs.google.com/forms/d/e/1FAIpQLSdnKUjBCC3SumvWbGXrxaqjqqlIwJBReWpWZrkh7nRH2sLkkQ/viewform?usp=dialog"
+        ctaHref={interestFormUrl}
         ctaLabel="Interest Form"
+        ctaVariant="secondary"
+        secondaryCtaHref={applicationFormUrl}
+        secondaryCtaLabel="Apply Now"
+        secondaryCtaVariant="primary"
       />
 
       <Container className="py-20">
@@ -58,9 +67,7 @@ export default function ApplyPage() {
           </div>
 
           <div className="mt-10">
-            <Button href="https://docs.google.com/forms/d/e/1FAIpQLSfXMJWyGqUGIMDYI1xRuF5w-RJZYGLaf75H7Qh11BMmi6j0Iw/viewform?usp=header">
-              Start Application
-            </Button>
+            <Button href={applicationFormUrl}>Start Application</Button>
           </div>
         </div>
       </Container>

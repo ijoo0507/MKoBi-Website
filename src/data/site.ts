@@ -312,6 +312,12 @@ export const memberGroups: MemberGroup[] = [
   },
 ];
 
+export const interestFormUrl =
+  "https://docs.google.com/forms/d/e/1FAIpQLSdnKUjBCC3SumvWbGXrxaqjqqlIwJBReWpWZrkh7nRH2sLkkQ/viewform?usp=dialog";
+
+export const applicationFormUrl =
+  "https://forms.gle/7HU4uaEjyCKyTJKw9";
+
 export const applicationTimeline: TimelineItem[] = [
   { title: "Mass Meeting", date: "Sept 9", details: "MH 2407 · 7–8 PM" },
   { title: "Speed Dating", date: "Sept 15", details: "MH 2407 · 8–9:30 PM" },
