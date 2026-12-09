@@ -1,47 +1,26 @@
-import Container from "@/components/ui/container";
-import SectionHeading from "@/components/ui/section-heading";
-import type { GalleryItem } from "@/types/site";
 import Image from "next/image";
+import type { GalleryItem } from "@/types/site";
 
-export default function AboutGallery({
-  title,
-  description,
-  items,
-}: {
-  title: string;
-  description?: string;
-  items: GalleryItem[];
-}) {
+/**
+ * Masonry collage: every photo keeps its real proportions (no cropping).
+ * Two columns on phones, three on large screens.
+ */
+export default function AboutGallery({ items }: { items: GalleryItem[] }) {
   return (
-    <Container className="py-20">
-      <SectionHeading title={title} description={description} />
-
-      <div className="grid gap-4 sm:grid-cols-2">
-        {items.map((item) => (
-          <div
-            key={item.src}
-            className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]"
-          >
-            <div className="relative aspect-[4/3] w-full">
-              <Image
-                src={item.src}
-                alt={item.alt}
-                fill
-                sizes="(min-width: 640px) 50vw, 100vw"
-                className="object-cover"
-              />
-            </div>
-
-            {item.label ? (
-              <div className="px-4 py-3">
-                <p className="text-sm font-medium text-[var(--muted)]">
-                  {item.label}
-                </p>
-              </div>
-            ) : null}
-          </div>
-        ))}
-      </div>
-    </Container>
+    <ul className="columns-2 gap-3 sm:gap-4 lg:columns-3">
+      {items.map((item, i) => (
+        <li key={item.src} className="mb-3 break-inside-avoid sm:mb-4">
+          <Image
+            src={item.src}
+            alt={item.alt}
+            width={item.width}
+            height={item.height}
+            loading={i < 3 ? "eager" : "lazy"}
+            sizes="(min-width: 1024px) 360px, 50vw"
+            className="h-auto w-full rounded-lg bg-[var(--surface-2)]"
+          />
+        </li>
+      ))}
+    </ul>
   );
 }

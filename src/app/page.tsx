@@ -1,23 +1,35 @@
-import Hero from "@/components/sections/hero";
-import PlacementGrid from "@/components/sections/placement-grid";
-import { homeHero, placementLogos } from "@/data/site";
+import HomeHero from "@/components/sections/home-hero";
+import LifeCarousel from "@/components/sections/life-carousel";
+import NewestCohort from "@/components/sections/newest-cohort";
+import PlacementMarquee from "@/components/sections/placement-marquee";
+import {
+  homeHero,
+  lifeGallery,
+  memberGroups,
+  newestCohort,
+  placementLogos,
+} from "@/data/site";
 
 export default function HomePage() {
+  const cohort =
+    memberGroups.find((g) => g.title === newestCohort.title) ?? memberGroups[0];
+
   return (
     <>
-      <Hero
-        eyebrow={homeHero.eyebrow}
-        title={homeHero.title}
-        subtitle={homeHero.subtitle}
-        primaryCta={homeHero.primaryCta}
-        secondaryCta={homeHero.secondaryCta}
+      <HomeHero {...homeHero} />
+
+      <LifeCarousel
+        title="Life at MKoBi"
+        items={lifeGallery}
       />
 
-      <PlacementGrid
-        title="Member Placements"
-        description="Our members have gone on to internships and full-time roles across a range of leading companies and industries."
+      <PlacementMarquee
+        title="Where our members go"
+        description="Internships and full-time roles our members have landed."
         logos={placementLogos}
       />
+
+      <NewestCohort cohort={cohort} image={newestCohort.image} />
     </>
   );
 }

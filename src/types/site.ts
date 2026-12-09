@@ -38,7 +38,9 @@ export type MemberGroup = {
 export type GalleryItem = {
   src: string;
   alt: string;
-  label?: string;
+  /** intrinsic pixel size, used to show each photo at its real proportions */
+  width: number;
+  height: number;
 };
 
 export type TimelineItem = {
@@ -54,17 +56,12 @@ export type FAQItem = {
 
 export type PlacementLogo = {
   name: string;
-  file: string;
+  src: string;
+  darkSrc: string;
+  /** visible width ÷ height, measured from the rendered logo */
+  aspect: number;
+  /** share of the visible box that is ink (0–1) */
+  density: number;
+  /** manual optical correction, default 1 */
+  optical?: number;
 };
-
-export const placementLogos = [
-  { name: "Apple", src: "/images/placements/apple.svg" },
-  { name: "Samsung", src: "/images/placements/samsung.svg" },
-  { name: "EY", src: "/images/placements/ey.svg" },
-  { name: "Qualcomm", src: "/images/placements/qualcomm.svg" },
-  { name: "Invesco", src: "/images/placements/invesco.svg" },
-  { name: "Aramco", src: "/images/placements/aramco.svg" },
-  { name: "Subaru", src: "/images/placements/subaru.svg" },
-  { name: "Strategy&", src: "/images/placements/strategyand.svg" },
-  { name: "LG Energy Solution", src: "/images/placements/lg-energy.svg" },
-];

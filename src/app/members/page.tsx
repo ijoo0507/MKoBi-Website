@@ -8,41 +8,28 @@ import { executiveBoard, memberGroups, founders } from "@/data/site";
 export default function MembersPage() {
   return (
     <>
-      <Hero
-        eyebrow="Members"
-        title="The people who shape the MKoBi community."
-        subtitle="Meet the executive board, member cohorts, and founders who define the club."
-      />
+      <Hero title="Members" />
 
-      <Container className="pb-20">
-        <SectionHeading
-          title="Executive Board"
-          description="The leadership team guiding the direction, culture, and growth of MKoBi."
-        />
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <Container aria-labelledby="eboard-title" className="pb-4">
+        <SectionHeading id="eboard-title" title="Executive Board" />
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4">
           {executiveBoard.members.map((member) => (
-            <MemberCard key={member.name} {...member} size="compact" />
+            <MemberCard key={member.name} {...member} />
           ))}
         </div>
       </Container>
 
-      <MembersGrid
-        heading="Member Cohorts"
-        description="Our member community is organized by semester-based cohorts."
-        groups={memberGroups}
-      />
+      <MembersGrid heading="Cohorts" groups={memberGroups} />
 
-      <Container className="pb-24">
+      <Container aria-labelledby="founders-title" className="pb-24">
         <SectionHeading
+          id="founders-title"
           title="Founders"
-          description="The original founding members who helped establish MKoBi and shape its long-term vision."
         />
-
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {founders.members.map((member) => (
-            <MemberCard key={member.name} {...member} size="compact" />
-        ))}
+        <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 sm:gap-x-6 lg:grid-cols-5">
+          {founders.members.map((member) => (
+            <MemberCard key={member.name} {...member} />
+          ))}
         </div>
       </Container>
     </>

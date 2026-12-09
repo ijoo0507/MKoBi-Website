@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, useSyncExternalStore } from "react";
@@ -45,10 +46,16 @@ export default function Navbar() {
       }
     };
 
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+
     mediaQuery.addEventListener("change", handleSystemChange);
+    window.addEventListener("keydown", handleKey);
 
     return () => {
       mediaQuery.removeEventListener("change", handleSystemChange);
+      window.removeEventListener("keydown", handleKey);
     };
   }, []);
 
@@ -102,33 +109,67 @@ export default function Navbar() {
       </svg>
     );
 
+  const themeLabel =
+    themeMode === "system"
+      ? "Theme: system (click for dark)"
+      : themeMode === "dark"
+        ? "Theme: dark (click for light)"
+        : "Theme: light (click for system)";
+
+  const themeButton = (extra: string) => (
+    <button
+      type="button"
+      onClick={cycleTheme}
+      className={`inline-flex items-center justify-center rounded-md border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)] ${extra}`}
+      aria-label={themeLabel}
+      title={themeLabel}
+    >
+      {icon}
+    </button>
+  );
+
   return (
     <header
       className="sticky top-0 z-50 border-b border-[var(--border)] bg-[var(--background)]/90 backdrop-blur"
       data-theme-revision={themeRevision}
     >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8 lg:px-10">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
         <Link
           href="/"
-          className="flex items-center gap-3"
+          className="flex items-center"
           onClick={() => setOpen(false)}
+          aria-label={`${siteConfig.shortName} home`}
         >
-          <span className="text-lg font-semibold tracking-tight sm:text-xl">
-            {siteConfig.shortName}
-          </span>
+          <Image
+            src="/images/brand/mkobi-logo.png"
+            alt=""
+            width={720}
+            height={180}
+            priority
+            className="h-6 w-auto dark:hidden sm:h-7"
+          />
+          <Image
+            src="/images/brand/mkobi-logo-white.png"
+            alt=""
+            width={720}
+            height={180}
+            priority
+            className="hidden h-6 w-auto dark:block sm:h-7"
+          />
         </Link>
 
-        <div className="hidden items-center gap-8 md:flex">
-          <nav className="flex items-center gap-8">
+        <div className="hidden items-center gap-6 md:flex">
+          <nav aria-label="Main" className="flex items-center gap-6">
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`text-sm transition ${
+                  aria-current={active ? "page" : undefined}
+                  className={`relative py-1 text-sm transition ${
                     active
-                      ? "font-medium text-[var(--foreground)]"
+                      ? "font-semibold text-[var(--foreground)] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:bg-[var(--maize)]"
                       : "text-[var(--muted)] hover:text-[var(--foreground)]"
                   }`}
                 >
@@ -138,51 +179,40 @@ export default function Navbar() {
             })}
           </nav>
 
-          <div className="group relative">
-            <button
-              type="button"
-              onClick={cycleTheme}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
-              aria-label="Toggle theme"
-            >
-              {icon}
-            </button>
+          {themeButton("h-9 w-9")}
 
-            <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-2 -translate-x-1/2 whitespace-nowrap rounded-lg border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--muted)] opacity-0 shadow-sm backdrop-blur-sm transition group-hover:opacity-100 group-focus-within:opacity-100">
-              {themeMode === "system"
-                ? "Using system theme"
-                : themeMode === "dark"
-                ? "Using dark mode"
-                : "Using light mode"}
-            </div>
-          </div>
+          <Link
+            href="/apply"
+            className="inline-flex h-9 items-center rounded-md bg-[var(--button-primary-bg)] px-4 text-sm font-semibold text-[var(--button-primary-text)] transition hover:opacity-90"
+          >
+            Join MKoBi
+          </Link>
         </div>
 
         <div className="flex items-center gap-2 md:hidden">
-          <button
-            type="button"
-            onClick={cycleTheme}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--muted)] transition hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
-            aria-label="Toggle theme"
-          >
-            {icon}
-          </button>
+          {themeButton("h-11 w-11")}
 
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            className="inline-flex rounded-lg border border-[var(--border)] px-3 py-2 text-sm text-[var(--foreground)]"
-            aria-label="Toggle navigation menu"
+            className="inline-flex h-11 items-center rounded-md border border-[var(--border)] px-4 text-sm font-medium text-[var(--foreground)]"
             aria-expanded={open}
+            aria-controls="mobile-menu"
           >
-            Menu
+            {open ? "Close" : "Menu"}
           </button>
         </div>
       </div>
 
       {open ? (
-        <div className="border-t border-[var(--border)] bg-[var(--background)] md:hidden">
-          <nav className="mx-auto flex max-w-6xl flex-col px-6 py-4 sm:px-8 lg:px-10">
+        <div
+          id="mobile-menu"
+          className="border-t border-[var(--border)] bg-[var(--background)] md:hidden"
+        >
+          <nav
+            aria-label="Main"
+            className="mx-auto flex max-w-6xl flex-col px-4 py-3 sm:px-8"
+          >
             {navItems.map((item) => {
               const active = pathname === item.href;
               return (
@@ -190,9 +220,10 @@ export default function Navbar() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className={`rounded-lg px-3 py-3 text-sm transition ${
+                  aria-current={active ? "page" : undefined}
+                  className={`rounded-md px-3 py-3 text-base transition ${
                     active
-                      ? "bg-[var(--surface-2)] font-medium text-[var(--foreground)]"
+                      ? "bg-[var(--surface-2)] font-semibold text-[var(--foreground)]"
                       : "text-[var(--muted)] hover:bg-[var(--surface-2)] hover:text-[var(--foreground)]"
                   }`}
                 >

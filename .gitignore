@@ -26,3 +26,5 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
+# full-size source photos (web-optimized copies live in public/images)
+/assets-originals/
